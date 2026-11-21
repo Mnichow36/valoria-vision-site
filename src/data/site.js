@@ -43,6 +43,8 @@ export const SITE = {
 export const FORMULAIRES = {
   beta: 'https://formspree.io/f/mljjjejb',
   contact: 'https://formspree.io/f/mljjjejb',
+  // Retours des testeurs de la bêta (même adresse Formspree, distingués par le champ « formulaire »)
+  retours: 'https://formspree.io/f/mljjjejb',
 };
 
 // ---------------------------------------------------------------------

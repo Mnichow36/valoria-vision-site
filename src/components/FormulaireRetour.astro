@@ -1,0 +1,72 @@
+---
+import { FORMULAIRES } from '../data/site.js';
+import ScriptFormulaires from './ScriptFormulaires.astro';
+const ecrans = ['Installation et premier démarrage', 'Tableau de bord', 'Comptes', 'Transactions et imports', 'Prévisionnel', 'Budgets', 'Patrimoine', 'Rapprochements', 'Paramètres', 'Sauvegardes', 'L’application en général'];
+---
+<form class="formulaire formulaire--retour" action={FORMULAIRES.retours || undefined} method="post" data-formulaire data-adresse={FORMULAIRES.retours} data-message-ok="Merci, votre retour est bien reçu. Nous le lisons avec attention et vous répondons à l’adresse indiquée." novalidate>
+  <h2 style="margin: 0; font-size: 1.35rem">Partager votre retour</h2>
+  <input type="hidden" name="formulaire" value="retour-testeur" />
+  <input type="hidden" name="_subject" value="Valoria Vision : retour d’un testeur" />
+
+  <fieldset class="choix">
+    <legend>Que souhaitez-vous nous dire ?</legend>
+    <div class="choix__options">
+      <label><input type="radio" name="type" value="Une impression, un ressenti" required />Une impression, un ressenti</label>
+      <label><input type="radio" name="type" value="Une amélioration souhaitée" />Une amélioration souhaitée</label>
+      <label><input type="radio" name="type" value="Une remarque" />Une remarque</label>
+      <label><input type="radio" name="type" value="Quelque chose que je n’ai pas compris" />Quelque chose que je n’ai pas compris</label>
+      <label><input type="radio" name="type" value="Un problème" />Un problème</label>
+      <label><input type="radio" name="type" value="Un chiffre qui semble faux" />Un chiffre qui semble faux</label>
+    </div>
+  </fieldset>
+
+  <label class="champ" for="r-ecran">Cela concerne quel écran ?
+    <select id="r-ecran" name="ecran">
+      <option value="">Choisir (facultatif)</option>
+      {ecrans.map((e) => <option value={e}>{e}</option>)}
+    </select>
+  </label>
+
+  <fieldset class="choix">
+    <legend>Comment vous êtes-vous senti à ce moment-là ?</legend>
+    <div class="choix__options">
+      <label><input type="radio" name="ressenti" value="Agréablement surpris" />Agréablement surpris</label>
+      <label><input type="radio" name="ressenti" value="À l’aise" />À l’aise</label>
+      <label><input type="radio" name="ressenti" value="Un peu hésitant" />Un peu hésitant</label>
+      <label><input type="radio" name="ressenti" value="Perdu" />Perdu</label>
+      <label><input type="radio" name="ressenti" value="Agacé" />Agacé</label>
+    </div>
+    <p class="choix__aide">Facultatif. Votre ressenti nous aide autant que le détail technique.</p>
+  </fieldset>
+
+  <label class="champ" for="r-message">Votre message<textarea id="r-message" name="message" required style="min-height: 170px" placeholder="Dites-le comme vous le diriez à voix haute : ce qui vous a plu ou gêné, ce que vous auriez aimé trouver, ce qui vous a semblé compliqué…"></textarea></label>
+
+  <details class="precisions">
+    <summary>S’il s’agit d’un problème ou d’un chiffre faux : quelques précisions</summary>
+    <div class="precisions__corps">
+      <fieldset class="choix">
+        <legend>Quelle est la gêne ?</legend>
+        <div class="choix__options">
+          <label><input type="radio" name="gravite" value="Bloquant : je ne peux plus continuer" />Bloquant : je ne peux plus continuer</label>
+          <label><input type="radio" name="gravite" value="Gênant : je contourne" />Gênant : je contourne</label>
+          <label><input type="radio" name="gravite" value="Détail" />Un détail</label>
+        </div>
+      </fieldset>
+      <label class="champ" for="r-faisiez">Que faisiez-vous ?<textarea id="r-faisiez" name="actions" style="min-height: 90px" placeholder="Par exemple : j’importais un relevé, puis j’ouvrais le Prévisionnel."></textarea></label>
+      <label class="champ" for="r-attendu">Qu’attendiez-vous ?<textarea id="r-attendu" name="attendu" style="min-height: 90px"></textarea></label>
+      <p class="avis-donnees" role="note"><strong>Important :</strong> ne recopiez pas vos vrais chiffres et n’envoyez pas de capture qui montre vos comptes. Décrivez plutôt la situation (« un solde négatif de plusieurs centaines d’euros » suffit). Vos données restent chez vous.</p>
+    </div>
+  </details>
+
+  <div class="champs">
+    <label class="champ" for="r-prenom">Votre prénom<input id="r-prenom" name="prenom" type="text" autocomplete="given-name" /></label>
+    <label class="champ" for="r-email">Votre adresse e-mail<input id="r-email" name="email" type="email" autocomplete="email" required /></label>
+  </div>
+  <label class="champ" for="r-version">Version de l’application, si vous la connaissez<input id="r-version" name="version" type="text" /></label>
+
+  <label class="piege" aria-hidden="true">Ne pas remplir<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></label>
+  <label class="consentement"><input name="consentement" type="checkbox" value="oui" required /><span>J’accepte que ces informations soient utilisées pour améliorer l’application et me répondre (<a href="/confidentialite">confidentialité</a>).</span></label>
+  <button class="bouton" type="submit" style="align-self: flex-start">Envoyer mon retour</button>
+  <p class="message-form" role="status" aria-live="polite" hidden data-message></p>
+</form>
+<ScriptFormulaires />

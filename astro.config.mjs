@@ -24,8 +24,8 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     sitemap({
-      // La page 404 n'a rien à faire dans le plan du site
-      filter: (page) => !page.includes('/404'),
+      // La page 404 et la page des retours des testeurs n'ont rien à faire dans le plan du site
+      filter: (page) => !page.includes('/404') && !page.includes('/retours-testeurs'),
       serialize(item) {
         const chemin = new URL(item.url).pathname.replace(/\/$/, '') || '/';
         let date = datesArticles[chemin];

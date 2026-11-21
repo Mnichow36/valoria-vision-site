@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import FormulaireRetour from '../components/FormulaireRetour.astro';
+import { PROBLEMES_CONNUS, STATUTS_PROBLEME } from '../data/retours.js';
+---
+<Base titre="Votre avis sur Valoria Vision" titreSeo="Votre avis — Valoria Vision" description="Partagez vos impressions, vos idées d’amélioration et vos remarques pendant la bêta privée de Valoria Vision." noindex>
+  <section class="section" style="padding-top: 88px">
+    <div class="conteneur duo duo--haut">
+      <div class="pile" style="gap: 22px">
+        <p class="chapeau">Bêta privée · Vos retours</p>
+        <h1>Dites-nous ce que vous en pensez.</h1>
+        <p class="intro">Ce qui vous a plu, ce qui vous a gêné, ce que vous auriez aimé trouver, une idée : tout nous intéresse. Valoria Vision se construit avec ses premiers utilisateurs, et vos impressions guident les choix. Chaque retour est lu ; ce qui change grâce à vous est indiqué plus bas.</p>
+        <ul class="coches">
+          <li><Icone nom="coche" couleur="#2dd4bf" epaisseur={2.4} /><span><strong style="color: var(--blanc)">Quelques lignes suffisent</strong> : écrivez comme vous parleriez, sans vocabulaire technique.</span></li>
+          <li><Icone nom="coche" couleur="#2dd4bf" epaisseur={2.4} /><span><strong style="color: var(--blanc)">Vos chiffres restent chez vous</strong> : décrivez, sans recopier vos comptes.</span></li>
+          <li><Icone nom="coche" couleur="#2dd4bf" epaisseur={2.4} /><span><strong style="color: var(--blanc)">Pas de mauvaise remarque</strong> : si vous avez hésité ou été perdu, c’est précieux de le savoir.</span></li>
+        </ul>
+        <p class="petit">Cette page est réservée aux testeurs de la bêta : elle n’apparaît pas dans les moteurs de recherche.</p>
+      </div>
+      <div class="pile">
+        <FormulaireRetour />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="problemes-connus">
+    <div class="conteneur pile" style="gap: 22px">
+      <p class="chapeau">Suivi</p>
+      <h2>Ce qui change grâce à vos retours</h2>
+      {PROBLEMES_CONNUS.length === 0 ? (
+        <p class="intro">Rien à afficher pour l’instant. Dès l’ouverture des tests, vous verrez ici ce qui a été corrigé, ce qui est en cours et les idées retenues, pour savoir que vos retours servent.</p>
+      ) : (
+        <ul class="liste-retours">
+          {PROBLEMES_CONNUS.map((p) => (
+            <li class="carte">
+              <div class="liste-retours__tete"><strong>{p.titre}</strong><span class={`statut statut--${p.statut}`}>{STATUTS_PROBLEME[p.statut]}</span></div>
+              <p class="petit">{p.ecran}{p.version ? ` · dans la version ${p.version}` : ''} · mis à jour le {p.date}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .precisions { border: 1px solid var(--bord); border-radius: 12px; background: var(--fond-alt); }
+  .precisions summary { cursor: pointer; padding: 14px 16px; font-size: 15px; color: var(--texte); }
+  .precisions__corps > .champ { flex: 0 0 auto; }
+  .precisions__corps { padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 16px; }
+  .statut--retenu { border-color: var(--action); color: #c9d4ff; }
+  .formulaire--retour > .champ { flex: 0 0 auto; }
+  .avis-donnees { margin: 0; padding: 12px 14px; border-radius: 10px; background: #2a2410; color: #f8dfa3; font-size: 15px; line-height: 1.5; border-left: 4px solid var(--ambre); }
+  .liste-retours { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .liste-retours__tete { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .statut { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--fond-alt); border: 1px solid var(--bord-fort); color: var(--texte); }
+  .statut--en-cours { border-color: var(--ambre); color: #f8dfa3; }
+  .statut--corrige { border-color: var(--turquoise); color: #b8f1e6; }
+</style>
