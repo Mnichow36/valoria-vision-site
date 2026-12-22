@@ -63,10 +63,10 @@ const LOTS_BETA = [
   { nom: 'D — Sécurité, données, installateur', seances: 5, faites: 5 },
   { nom: 'E — Moteur de rapprochement unique', seances: 5.5, faites: 5.5 },
   { nom: 'F — Volumétrie et gel du périmètre', seances: 3, faites: 3 },
-  { nom: 'Refonte des Budgets', seances: 5.5, faites: 4 },
-  { nom: 'Signature visuelle', seances: 6.5, faites: 0 },
+  { nom: 'Refonte des Budgets', seances: 5.5, faites: 5.5 },
+  { nom: 'Signature visuelle', seances: 6.5, faites: 4.5 },
   { nom: 'L2b — Menu en grands thèmes', seances: 4, faites: 0 },
-  { nom: 'Recette module par module (7 écrans)', seances: 21, faites: 0 },
+  { nom: 'Recette module par module (7 écrans)', seances: 21, faites: 6 },
   { nom: 'Recette générale et publication', seances: 9, faites: 0 },
 ];
 const totalSeances = LOTS_BETA.reduce((s, l) => s + l.seances, 0);
@@ -78,12 +78,12 @@ export const BETA = {
   dateCible: '2027-04-30',
   dateCibleTexte: '30/04/2027',
   progression: Math.round((seancesFaites / totalSeances) * 100),
-  miseAJour: '07/11/2026',
+  miseAJour: '22/12/2026',
   etapes: [
     { etat: 'fait', texte: 'Fiabilisation du socle : chiffres, patrimoine net, sécurité des données, rapprochements' },
-    { etat: 'en-cours', texte: 'Refonte de l’écran Budgets' },
-    { etat: 'a-venir', texte: 'Nouvelle signature visuelle et menu en grands thèmes' },
-    { etat: 'a-venir', texte: 'Recette de chaque écran, puis recette générale sur l’installateur' },
+    { etat: 'fait', texte: 'Refonte de l’écran Budgets' },
+    { etat: 'en-cours', texte: 'Nouvelle signature visuelle et menu en grands thèmes' },
+    { etat: 'en-cours', texte: 'Recette de chaque écran, puis recette générale sur l’installateur' },
     { etat: 'a-venir', texte: 'Ouverture de la bêta privée, fin avril 2027' },
   ],
 };
