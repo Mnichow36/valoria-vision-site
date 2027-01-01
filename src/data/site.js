@@ -66,7 +66,7 @@ const LOTS_BETA = [
   { nom: 'Refonte des Budgets', seances: 5.5, faites: 5.5 },
   { nom: 'Signature visuelle', seances: 6.5, faites: 4.5 },
   { nom: 'L2b — Menu en grands thèmes', seances: 4, faites: 0 },
-  { nom: 'Recette module par module (7 écrans)', seances: 21, faites: 6 },
+  { nom: 'Recette module par module (7 écrans)', seances: 21, faites: 9 },
   { nom: 'Recette générale et publication', seances: 9, faites: 0 },
 ];
 const totalSeances = LOTS_BETA.reduce((s, l) => s + l.seances, 0);
@@ -78,7 +78,7 @@ export const BETA = {
   dateCible: '2027-04-30',
   dateCibleTexte: '30/04/2027',
   progression: Math.round((seancesFaites / totalSeances) * 100),
-  miseAJour: '22/12/2026',
+  miseAJour: '01/01/2027',
   etapes: [
     { etat: 'fait', texte: 'Fiabilisation du socle : chiffres, patrimoine net, sécurité des données, rapprochements' },
     { etat: 'fait', texte: 'Refonte de l’écran Budgets' },
